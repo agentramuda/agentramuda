@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍄 Super Ramu World - Welcome</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #5C94FC 0%, #5C94FC 70%, #C84C0C 70%, #C84C0C 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Password Gate */
+        .password-gate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .password-gate.hidden {
+            display: none;
+        }
+
+        .password-box {
+            background: rgba(229, 37, 33, 0.2);
+            border: 4px solid #FBD000;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 0 50px rgba(251, 208, 0, 0.4);
+        }
+
+        .password-box h2 {
+            color: #FBD000;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 2px 2px 0 #E52521;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #FBD000;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #FBD000;
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .password-input:focus {
+            box-shadow: 0 0 20px rgba(251, 208, 0, 0.6);
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(180deg, #FBD000 0%, #E52521 100%);
+            border: 3px solid white;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .unlock-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* Clouds */
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 4em;
+            animation: drift 30s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .cloud-1 { top: 10%; animation-delay: 0s; }
+        .cloud-2 { top: 25%; animation-delay: 10s; }
+        .cloud-3 { top: 40%; animation-delay: 20s; }
+
+        .landing-container {
+            text-align: center;
+            max-width: 700px;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-logo {
+            font-size: 8em;
+            margin-bottom: 20px;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        h1 {
+            color: #FBD000;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 0 #E52521, -2px -2px 0 #000;
+            animation: title-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes title-glow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 1.3em;
+            text-shadow: 2px 2px 0 #000;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            background: rgba(0, 0, 0, 0.5);
+            border: 4px solid #FBD000;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .features h3 {
+            color: #FBD000;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            text-shadow: 2px 2px 0 #E52521;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: rgba(229, 37, 33, 0.3);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1em;
+            text-shadow: 1px 1px 0 #000;
+            border: 2px solid rgba(251, 208, 0, 0.3);
+        }
+
+        .feature-item span {
+            margin-right: 8px;
+            font-size: 1.3em;
+        }
+
+        .play-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(180deg, #FBD000 0%, #E52521 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.6em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            box-shadow: 0 8px 0 #8B0000, 0 12px 30px rgba(0, 0, 0, 0.4);
+            text-shadow: 2px 2px 0 #000;
+            border: 4px solid white;
+        }
+
+        .play-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 0 #8B0000, 0 17px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .play-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #8B0000, 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            margin-top: 50px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .footer span {
+            color: #FBD000;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5em; }
+            .game-logo { font-size: 5em; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="password-gate" id="passwordGate">
+        <div class="password-box">
+            <h2>🔒 Enter Password</h2>
+            <input type="password" 
+                   class="password-input" 
+                   id="passwordInput" 
+                   placeholder="Password..."
+                   autofocus>
+            <button class="unlock-btn" onclick="checkPassword()">Unlock 🍄</button>
+            <div class="error-msg" id="errorMsg">❌ Incorrect password</div>
+        </div>
+    </div>
+
+    <div class="clouds">
+        <div class="cloud cloud-1">☁️☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+        <div class="cloud cloud-3">☁️☁️☁️</div>
+    </div>
+
+    <div class="landing-container">
+        <div class="game-logo">🍄</div>
+        <h1>Super Ramu World</h1>
+        <p class="subtitle">Jump, run, and stomp your way to victory!</p>
+
+        <div class="features">
+            <h3>🎮 Epic Features</h3>
+            <div class="feature-grid">
+                <div class="feature-item"><span>🏃</span>Smooth physics</div>
+                <div class="feature-item"><span>🪙</span>Collect coins</div>
+                <div class="feature-item"><span>👹</span>Stomp enemies</div>
+                <div class="feature-item"><span>⚡</span>Power-ups</div>
+                <div class="feature-item"><span>🌍</span>Epic levels</div>
+                <div class="feature-item"><span>🎯</span>Flag pole goal</div>
+                <div class="feature-item"><span>⏱️</span>Time challenge</div>
+                <div class="feature-item"><span>📱</span>Mobile controls</div>
+            </div>
+        </div>
+
+        <a href="/super-ramu-world.html" class="play-button">🎮 Start Game</a>
+
+        <div class="footer">
+            Built with ❤️ by <span>Ramu Kaka</span> 🙏
+        </div>
+    </div>
+
+    <script>
+        const PASSWORD = "9999";
+        
+        // Check if already authenticated
+        if (sessionStorage.getItem('ramuAuth') === 'true') {
+            document.getElementById('passwordGate').classList.add('hidden');
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const error = document.getElementById('errorMsg');
+            
+            if (input.value === PASSWORD) {
+                sessionStorage.setItem('ramuAuth', 'true');
+                document.getElementById('passwordGate').classList.add('hidden');
+            } else {
+                error.classList.add('show');
+                input.value = '';
+                input.focus();
+                setTimeout(() => error.classList.remove('show'), 3000);
+            }
+        }
+
+        // Enter key support
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
